@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@jasminlnizm — Avto Bloq, Şəxsi Həyat & Biznes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0b0c0e;
+      --surface: #121418;
+      --surface-2: #181b20;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --line: rgba(255, 255, 255, 0.1);
+      --html-orange: #f97316;
+      --html-orange-soft: rgba(249, 115, 22, 0.16);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-2: #f1efe9;
+      --text: #141619;
+      --muted: #5b6270;
+      --line: rgba(20, 22, 25, 0.12);
+      --html-orange: #ea580c;
+      --html-orange-soft: rgba(234, 88, 12, 0.12);
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    .wrap { width: min(1160px, 92%); margin: 0 auto; }
+
+    .html-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--html-orange-soft);
+      color: var(--html-orange);
+      border: 1px solid color-mix(in srgb, var(--html-orange) 40%, transparent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .html-text {
+      color: var(--html-orange);
+      font-weight: 700;
+    }
+
+    /* Topbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 70px; flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Newsreader', serif;
+      font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--blue); }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-group {
+      display: flex; border: 1px solid var(--line); border-radius: 999px;
+      padding: 2px; background: var(--surface);
+    }
+    .lang-btn {
+      border: 0; background: transparent; padding: 5px 10px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700; cursor: pointer; color: var(--muted);
+    }
+    .lang-btn.active { background: var(--blue); color: #fff; }
+
+    .icon-btn, .btn {
+      border: 1px solid var(--line); background: var(--surface);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: 0.2s ease;
+    }
+    .icon-btn:hover, .btn:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-primary {
+      background: var(--blue); border-color: var(--blue); color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; border-color: var(--blue); color: #fff; }
+
+    /* Editorial Hero */
+    .hero {
+      padding: 54px 0 42px;
+      border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: start;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+      line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+    .hero-lead { color: var(--muted); font-size: 1.05rem; max-width: 600px; margin-bottom: 24px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .aside-box {
+      background: var(--surface); border: 1px solid var(--line);
+      border-top: 3px solid var(--blue);
+      border-radius: 18px; padding: 24px;
+    }
+    .aside-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); font-weight: 700; margin-bottom: 12px; }
+    .aside-quote {
+      font-family: 'Newsreader', serif; font-style: italic; font-size: 1.3rem;
+      line-height: 1.4; margin-bottom: 16px;
+    }
+    .meta-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 28px;
+    }
+    h2 {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.85rem, 3.4vw, 2.55rem); letter-spacing: -0.015em;
+    }
+    .sec-sub { color: var(--muted); max-width: 520px; font-size: 0.95rem; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+    .tab {
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    /* Journal Cards */
+    .posts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .post {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .post:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .post-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); }
+    .pill {
+      background: var(--blue-soft); color: var(--blue);
+      padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.74rem;
+    }
+    .post h3 { font-family: 'Newsreader', serif; font-size: 1.4rem; line-height: 1.25; margin: 10px 0 8px; }
+    .post p { color: var(--muted); font-size: 0.92rem; }
+    .read-btn {
+      align-self: flex-start; border: 0; background: transparent;
+      color: var(--blue); font-weight: 700; font-size: 0.88rem; cursor: pointer; padding: 0;
+    }
+    .read-btn:hover { text-decoration: underline; }
+
+    /* Media & Business Grid */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+    }
+    .panel h3 { font-family: 'Newsreader', serif; font-size: 1.5rem; margin-bottom: 10px; }
+    .panel p.desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+
+    .format-list { list-style: none; display: grid; gap: 10px; margin-bottom: 18px; }
+    .format-list li {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-left: 3px solid var(--blue);
+      padding: 12px 14px; border-radius: 12px; font-size: 0.9rem;
+    }
+
+    .form-grid { display: grid; gap: 12px; }
+    .form-grid input, .form-grid select, .form-grid textarea {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.92rem;
+    }
+    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus {
+      outline: none; border-color: var(--blue);
+    }
+    .status { font-size: 0.88rem; color: var(--blue); font-weight: 600; min-height: 20px; }
+
+    /* Add Post Drawer / Box */
+    .composer { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .composer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .composer-grid .full { grid-column: 1 / -1; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      max-width: 640px; width: 100%; padding: 28px; max-height: 85vh; overflow-y: auto;
+    }
+    .modal h3 { font-family: 'Newsreader', serif; font-size: 1.8rem; margin: 10px 0 14px; }
+    .modal p { color: var(--muted); white-space: pre-line; margin-bottom: 20px; }
+
+    footer { padding: 28px 0; color: var(--muted); font-size: 0.88rem; }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .foot-inner a:hover { color: var(--blue); }
+
+    @media (max-width: 920px) {
+      .hero, .posts-grid, .two-col, .composer-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo">jasmin<span>lnizm</span> <span class="html-badge">HTML</span></a>
+      <nav class="nav-links">
+        <a href="#journal" data-i18n="nav_blog">Bloq</a>
+        <a href="#business" data-i18n="nav_biz">Biznes & PR</a>
+        <a href="#composer-sec" data-i18n="nav_add">Post Əlavə Et</a>
+        <a href="https://instagram.com/jasminlnizm" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <div class="controls">
+        <div class="lang-group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="az">AZ</button>
+          <button class="lang-btn" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" title="Theme">◐</button>
+        <a href="#business" class="btn btn-primary" data-i18n="cta_collab">Əməkdaşlıq</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker">
+          <span data-i18n="kicker">@JASMINLNİZM • AVTO BLOQ & ŞƏXSİ JURNAL</span>
+          <span class="html-badge">HTML</span>
+        </div>
+        <h1 data-i18n="hero_title">Yol qeydləri, avto testlər və səmimi baxış.</h1>
+        <p class="hero-lead" data-i18n="hero_lead">
+          Xanım avto-bloqqer perspektivi ilə avtomobil icmalları, şəxsi həyatdan qeydlər və
+          markalar üçün nəticə yönümlü PR əməkdaşlıqlar bir ünvanda.
+        </p>
+        <div class="hero-actions">
+          <a href="#journal" class="btn btn-primary" data-i18n="hero_cta1">Yazıları Oxu</a>
+          <a href="https://instagram.com/jasminlnizm" target="_blank" rel="noopener" class="btn">
+            instagram.com/jasminlnizm ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="aside-box">
+          <div class="aside-title" data-i18n="note_label">QISA QEYD</div>
+          <div class="aside-quote" data-i18n="note_quote">
+            “Avtomobil yalnız nəqliyyat deyil — həm ritm, həm estetika, həm də yolda özünə inamdır.”
+          </div>
+          <div class="meta-row">
+            <span>@jasminlnizm</span>
+            <span><span class="html-text">HTML</span> • Avto • Lifestyle • PR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journal">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 data-i18n="journal_title">Son Yazılar & İcmallar</h2>
+            <p class="sec-sub" data-i18n="journal_sub">
+              Avtomobil testləri, sürücülük təcrübəsi və şəxsi bloq qeydləri.
+            </p>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-cat="all" data-i18n="cat_all">Hamısı</button>
+          <button class="tab" data-cat="auto" data-i18n="cat_auto">Avto İcmal</button>
+          <button class="tab" data-cat="personal" data-i18n="cat_personal">Şəxsi Bloq</button>
+          <button class="tab" data-cat="biz" data-i18n="cat_biz">Biznes / PR</button>
+        </div>
+
+        <div class="posts-grid" id="postsGrid"></div>
+      </div>
+    </section>
+
+    <section id="business">
+      <div class="wrap two-col">
+        <div class="panel">
+          <h3 data-i18n="biz_left_title">Biznes və Brend Əməkdaşlığı</h3>
+          <p class="desc" data-i18n="biz_left_desc">
+            Avtosalonlar, yağ/detaylinq/aksessuar markaları və şəhər həyatı brendləri üçün əməkdaşlıq formatları:
+          </p>
+          <ul class="format-list">
+            <li data-i18n="f1">🚗 Avtomobil Test-Drayv & Video İcmal (Reels / Bloq)</li>
+            <li data-i18n="f2">📱 Instagram @jasminlnizm səhifəsində təqdimat və Stories</li>
+            <li data-i18n="f3">🏁 Tədbirlər, təqdimatlar və uzunmüddətli brend səfirliyi</li>
+          </ul>
+          <a href="https://instagram.com/jasminlnizm" target="_blank" rel="noopener" class="btn">
+            Direct: @jasminlnizm ↗
+          </a>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="biz_form_title">Əməkdaşlıq Sorğusu</h3>
+          <p class="desc" data-i18n="biz_form_desc">Layihə və ya təklifiniz üçün qısa mesaj buraxın.</p>
+          <form class="form-grid" id="bizForm">
+            <input type="text" id="bName" required placeholder="Adınız / Şirkət" />
+            <input type="text" id="bContact" required placeholder="E-poçt və ya @instagram" />
+            <select id="bType">
+              <option value="Auto Review / Test Drive">Auto Review / Test Drive</option>
+              <option value="Instagram Reels / Story">Instagram Reels / Story</option>
+              <option value="Brand Partnership / PR">Brand Partnership / PR</option>
+            </select>
+            <textarea id="bMsg" rows="3" required placeholder="Qısa məlumat..."></textarea>
+            <button type="submit" class="btn btn-primary" data-i18n="send_btn">Göndər</button>
+            <div class="status" id="bizStatus"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="wrap composer" id="composer-sec">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <h3 data-i18n="add_title">Yeni Bloq Postu Əlavə Et (Demo)</h3>
+          <span class="html-badge">HTML</span>
+        </div>
+        <p class="sec-sub" data-i18n="add_sub">
+          Müştəriyə göstərmək üçün yeni avto icmal və ya şəxsi qeyd əlavə edə bilərsiniz (brauzerdə saxlanılır).
+        </p>
+        <form id="addPostForm" class="composer-grid">
+          <input type="text" id="pTitle" required placeholder="Başlıq / Title" />
+          <select id="pCat">
+            <option value="auto">Avto İcmal / Auto</option>
+            <option value="personal">Şəxsi Bloq / Personal</option>
+            <option value="biz">Biznes / PR</option>
+          </select>
+          <input type="text" id="pDate" value="2026" placeholder="Tarix" />
+          <textarea id="pBody" class="full" rows="3" required placeholder="Məqalə mətni..."></textarea>
+          <div class="full" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary" data-i18n="publish_btn">Postu Dərc Et</button>
+            <button type="button" class="btn" id="resetPostsBtn" data-i18n="reset_btn">Standart Postlara Qayıt</button>
+            <span class="status" id="addStatus"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div>© <span id="yr"></span> <strong>@jasminlnizm</strong> • <span class="html-text">HTML</span></div>
+      <div><a href="https://instagram.com/jasminlnizm" target="_blank" rel="noopener">instagram.com/jasminlnizm</a></div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="pill" id="mCat"></span>
+        <button class="icon-btn" id="closeModal">✕</button>
+      </div>
+      <h3 id="mTitle"></h3>
+      <p id="mBody"></p>
+    </div>
+  </div>
+
+  <script>
+    const UI = {
+      az: {
+        nav_blog: "Bloq", nav_biz: "Biznes & PR", nav_add: "Post Əlavə Et", cta_collab: "Əməkdaşlıq",
+        kicker: "@JASMINLNİZM • AVTO BLOQ & ŞƏXSİ JURNAL",
+        hero_title: "Yol qeydləri, avto testlər və səmimi baxış.",
+        hero_lead: "Xanım avto-bloqqer perspektivi ilə avtomobil icmalları, şəxsi həyatdan qeydlər və markalar üçün nəticə yönümlü PR əməkdaşlıqlar bir ünvanda.",
+        hero_cta1: "Yazıları Oxu", note_label: "QISA QEYD",
+        note_quote: "“Avtomobil yalnız nəqliyyat deyil — həm ritm, həm estetika, həm də yolda özünə inamdır.”",
+        journal_title: "Son Yazılar & İcmallar",
+        journal_sub: "Avtomobil testləri, sürücülük təcrübəsi və şəxsi bloq qeydləri.",
+        cat_all: "Hamısı", cat_auto: "Avto İcmal", cat_personal: "Şəxsi Bloq", cat_biz: "Biznes / PR",
+        biz_left_title: "Biznes və Brend Əməkdaşlığı",
+        biz_left_desc: "Avtosalonlar, yağ/detaylinq/aksessuar markaları və şəhər həyatı brendləri üçün əməkdaşlıq formatları:",
+        f1: "🚗 Avtomobil Test-Drayv & Video İcmal (Reels / Bloq)",
+        f2: "📱 Instagram @jasminlnizm səhifəsində təqdimat və Stories",
+        f3: "🏁 Tədbirlər, təqdimatlar və uzunmüddətli brend səfirliyi",
+        biz_form_title: "Əməkdaşlıq Sorğusu", biz_form_desc: "Layihə və ya təklifiniz üçün qısa mesaj buraxın.",
+        send_btn: "Göndər", add_title: "Yeni Bloq Postu Əlavə Et (Demo)",
+        add_sub: "Müştəriyə göstərmək üçün yeni avto icmal və ya şəxsi qeyd əlavə edə bilərsiniz (brauzerdə saxlanılır).",
+        publish_btn: "Postu Dərc Et", reset_btn: "Standart Postlara Qayıt", read_more: "Oxu →",
+        sent_msg: "Sorğunuz qeydə alındı! Əlaqə üçün @jasminlnizm.", added_msg: "Post əlavə olundu!"
+      },
+      tr: {
+        nav_blog: "Blog", nav_biz: "İş Birliği & PR", nav_add: "Yazı Ekle", cta_collab: "İş Birliği",
+        kicker: "@JASMINLNİZM • OTO BLOG & KİŞİSEL DERGİ",
+        hero_title: "Yol notları, oto testler ve samimi bakış.",
+        hero_lead: "Kadın oto-blogger bakışıyla otomobil incelemeleri, kişisel yaşam notları ve markalar için sonuç odaklı PR iş birlikleri tek adreste.",
+        hero_cta1: "Yazıları Oku", note_label: "KISA NOT",
+        note_quote: "“Otomobil sadece ulaşım değil; ritim, estetik ve yolda kendine güvendir.”",
+        journal_title: "Son Yazılar & İncelemeler",
+        journal_sub: "Otomobil testleri, sürüş deneyimi ve kişisel blog notları.",
+        cat_all: "Tümü", cat_auto: "Oto İnceleme", cat_personal: "Kişisel Blog", cat_biz: "İş Birliği / PR",
+        biz_left_title: "Marka ve İş Birliği",
+        biz_left_desc: "Galeriler, bakım/detay/aksesuar markaları ve yaşam tarzı markaları için formatlar:",
+        f1: "🚗 Otomobil Test Sürüşü & Video İnceleme (Reels / Blog)",
+        f2: "📱 Instagram @jasminlnizm hesabında tanıtım ve Hikayeler",
+        f3: "🏁 Lansmanlar, etkinlikler ve marka elçiliği",
+        biz_form_title: "İş Birliği Talebi", biz_form_desc: "Proje veya teklifiniz için kısa mesaj bırakın.",
+        send_btn: "Gönder", add_title: "Yeni Blog Yazısı Ekle (Demo)",
+        add_sub: "Müşteriye göstermek için yeni oto inceleme veya kişisel not ekleyebilirsiniz.",
+        publish_btn: "Yazıyı Yayınla", reset_btn: "Varsayılan Yazılara Dön", read_more: "Oku →",
+        sent_msg: "Talebiniz kaydedildi! İletişim: @jasminlnizm.", added_msg: "Yazı eklendi!"
+      },
+      ru: {
+        nav_blog: "Блог", nav_biz: "Бизнес и PR", nav_add: "Добавить пост", cta_collab: "Сотрудничество",
+        kicker: "@JASMINLNİZM • АВТОБЛОГ И ЛИЧНЫЙ ЖУРНАЛ",
+        hero_title: "Заметки с дорог, автотесты и честный взгляд.",
+        hero_lead: "Обзоры авто глазами автоблогера, личные истории и PR-сотрудничество для брендов на одной площадке.",
+        hero_cta1: "Читать статьи", note_label: "ЗАМЕТКА",
+        note_quote: "«Автомобиль — это не только транспорт, но и ритм, эстетика и уверенность за рулём.»",
+        journal_title: "Свежие записи и обзоры",
+        journal_sub: "Тест-драйвы, опыт вождения и личные заметки.",
+        cat_all: "Все", cat_auto: "Автообзор", cat_personal: "Личный блог", cat_biz: "Бизнес / PR",
+        biz_left_title: "Сотрудничество с брендами",
+        biz_left_desc: "Форматы для автосалонов, детейлинга, аксессуаров и lifestyle-брендов:",
+        f1: "🚗 Тест-драйв и видеообзор (Reels / Блог)",
+        f2: "📱 Интеграция и Stories в Instagram @jasminlnizm",
+        f3: "🏁 Презентации, события и амбассадорство",
+        biz_form_title: "Заявка на сотрудничество", biz_form_desc: "Оставьте короткое сообщение о проекте.",
+        send_btn: "Отправить", add_title: "Добавить пост в блог (Demo)",
+        add_sub: "Можно добавить новый автообзор или заметку для демонстрации клиенту.",
+        publish_btn: "Опубликовать", reset_btn: "Сбросить посты", read_more: "Читать →",
+        sent_msg: "Заявка принята! Контакт: @jasminlnizm.", added_msg: "Пост добавлен!"
+      },
+      en: {
+        nav_blog: "Blog", nav_biz: "Business & PR", nav_add: "Add Post", cta_collab: "Collaborate",
+        kicker: "@JASMINLNİZM • AUTO BLOG & PERSONAL JOURNAL",
+        hero_title: "Road notes, car reviews, and an honest lens.",
+        hero_lead: "Automotive reviews from a female auto-blogger perspective, personal journal entries, and brand PR collaborations in one place.",
+        hero_cta1: "Read Stories", note_label: "NOTE",
+        note_quote: "“A car isn’t just transit — it’s rhythm, aesthetics, and confidence behind the wheel.”",
+        journal_title: "Latest Stories & Reviews",
+        journal_sub: "Test drives, driving experience, and personal notes.",
+        cat_all: "All", cat_auto: "Auto Review", cat_personal: "Personal Blog", cat_biz: "Business / PR",
+        biz_left_title: "Business & Brand Partnerships",
+        biz_left_desc: "Formats for dealerships, car care/detailing/accessories, and lifestyle brands:",
+        f1: "🚗 Car Test Drive & Video Review (Reels / Blog)",
+        f2: "📱 Instagram @jasminlnizm features & Stories",
+        f3: "🏁 Events, launches, and brand ambassadorship",
+        biz_form_title: "Partnership Inquiry", biz_form_desc: "Leave a short note about your campaign or offer.",
+        send_btn: "Send", add_title: "Add a Blog Post (Demo)",
+        add_sub: "Add a sample car review or personal entry to show your client.",
+        publish_btn: "Publish Post", reset_btn: "Reset Default Posts", read_more: "Read →",
+        sent_msg: "Inquiry recorded! Reach out via @jasminlnizm.", added_msg: "Post published!"
+      }
+    };
+
+    const DEFAULT_POSTS = [
+      {
+        id: 1, cat: "auto", date: "2026",
+        title: {
+          az: "Şəhər sürüşündə komfort, görünüş və manevr",
+          tr: "Şehir sürüşünde konfor, görüş ve manevra",
+          ru: "Комфорт, обзорность и манёвренность в городе",
+          en: "City driving comfort, visibility, and agility"
+        },
+        excerpt: {
+          az: "Gündəlik sürüşdə sürücünü yormayan sükan, kamera/görünüş rahatlığı və salon detalları.",
+          tr: "Günlük kullanımda yormayan direksiyon, görüş açısı ve kabin detayları.",
+          ru: "Удобный руль, обзорность и детали салона в ежедневном трафике.",
+          en: "Steering feel, visibility, and cabin details that matter in daily traffic."
+        },
+        body: {
+          az: "Gündəlik şəhər marşrutunda avtomobilin ən vacib üstünlüyü rəqəmlərdən çox, sürücüyə verdiyi rahatlıqdır. @jasminlnizm icmallarında parketmə, dar küçələr, səs izolyasiyası və real istifadə təəssüratlarına xüsusi yer veririk.",
+          tr: "Günlük şehir trafiğinde otomobilin en büyük artısı sürücüye sunduğu rahatlıktır. @jasminlnizm incelemelerinde park kolaylığı, dar sokaklar, yalıtım ve gerçek kullanım hissine odaklanıyoruz.",
+          ru: "В городском потоке главный плюс авто — спокойствие за рулём. В обзорах @jasminlnizm мы смотрим на парковку, обзорность, шумоизоляцию и реальные ощущения.",
+          en: "In daily city driving, comfort and ease matter more than specs on paper. @jasminlnizm reviews focus on parking, visibility, cabin quietness, and real-world feel."
+        }
+      },
+      {
+        id: 2, cat: "personal", date: "2026",
+        title: {
+          az: "Şəxsi bloq və avto dünyanın kəsişməsi",
+          tr: "Kişisel blog ve oto dünyanın kesişimi",
+          ru: "Пересечение личного блога и автомира",
+          en: "Where personal blog meets automotive culture"
+        },
+        excerpt: {
+          az: "Təkcə texniki sözlər yox — yol, musiqi, qəhvə və səmimi gündəlik hekayələr.",
+          tr: "Sadece teknik terimler değil; yol, müzik, kahve ve samimi günlük hikayeler.",
+          ru: "Не только технические термины — дорога, музыка, кофе и живые истории.",
+          en: "Not just specs — road trips, playlists, coffee stops, and honest everyday moments."
+        },
+        body: {
+          az: "İzləyicilərlə bağ qurmaq üçün bloq həm şəxsi, həm də aydın olmalıdır. Həm yolda çəkilən qısa qeydləri, həm də həyatın içindən səmimi fikirləri bir arada saxlayırıq.",
+          tr: "Takipçilerle güçlü bağ kurmak için blog hem kişisel hem anlaşılır olmalı. Yol notlarıyla günlük yaşamdan samimi anları bir araya getiriyoruz.",
+          ru: "Чтобы аудитория доверяла, блог должен быть живым и честным. Объединяем дорожные заметки и личные моменты.",
+          en: "A strong blog stays personal and clear. Blending road notes with everyday life creates genuine connection."
+        }
+      },
+      {
+        id: 3, cat: "biz", date: "2026",
+        title: {
+          az: "Brendlər üçün @jasminlnizm formatları",
+          tr: "Markalar için @jasminlnizm formatları",
+          ru: "Форматы для брендов с @jasminlnizm",
+          en: "Brand formats with @jasminlnizm"
+        },
+        excerpt: {
+          az: "Test-drayv, Reels inteqrasiyası, tədbirlər və veb sayt üzərindən birbaşa əlaqə.",
+          tr: "Test sürüşü, Reels entegrasyonu, etkinlikler ve web sitesi üzerinden doğrudan iletişim.",
+          ru: "Тест-драйвы, интеграции в Reels, мероприятия и прямые заявки через сайт.",
+          en: "Test drives, Reels integrations, events, and direct inquiries through the site."
+        },
+        body: {
+          az: "Sayt brendlərə həm Instagram (@jasminlnizm) səhifəsini, həm də yazı/icmal arxivini təqdim edir. Müştəri və ya reklamçı birbaşa form vasitəsilə əlaqə saxlaya bilər.",
+          tr: "Site markalara hem Instagram (@jasminlnizm) hesabını hem de inceleme arşivini sunar. İş ortakları doğrudan iletişim bırakabilir.",
+          ru: "Сайт объединяет Instagram (@jasminlnizm) и архив обзоров, позволяя брендам быстро отправить запрос.",
+          en: "The site pairs Instagram (@jasminlnizm) with editorial reviews so brands can reach out cleanly."
+        }
+      }
+    ];
+
+    let lang = "az";
+    let cat = "all";
+    let posts = JSON.parse(localStorage.getItem("jasmin_posts_v1") || "null") || DEFAULT_POSTS;
+
+    function savePosts() {
+      localStorage.setItem("jasmin_posts_v1", JSON.stringify(posts));
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      const dict = UI[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const grid = document.getElementById("postsGrid");
+      const dict = UI[lang];
+      const filtered = cat === "all" ? posts : posts.filter(p => p.cat === cat);
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="post">
+          <div>
+            <div class="post-top">
+              <span class="pill">${p.cat.toUpperCase()}</span>
+              <span>${p.date}</span>
+            </div>
+            <h3>${p.title[lang] || p.title.az}</h3>
+            <p>${p.excerpt[lang] || p.excerpt.az}</p>
+          </div>
+          <button class="read-btn" onclick="openPost(${p.id})">${dict.read_more}</button>
+        </article>
+      `).join("");
+    }
+
+    window.openPost = function(id) {
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("mCat").textContent = `${p.cat.toUpperCase()} • ${p.date}`;
+      document.getElementById("mTitle").textContent = p.title[lang] || p.title.az;
+      document.getElementById("mBody").textContent = p.body[lang] || p.body.az;
+      document.getElementById("modalBackdrop").classList.add("open");
+    };
+
+    document.getElementById("closeModal").onclick = () =>
+      document.getElementById("modalBackdrop").classList.remove("open");
+    document.getElementById("modalBackdrop").onclick = (e) => {
+      if (e.target.id === "modalBackdrop") e.target.classList.remove("open");
+    };
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        lang = btn.dataset.lang;
+        applyLang();
+      };
+    });
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        cat = tab.dataset.cat;
+        renderPosts();
+      };
+    });
+
+    document.getElementById("themeBtn").onclick = () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    };
+
+    document.getElementById("bizForm").onsubmit = (e) => {
+      e.preventDefault();
+      document.getElementById("bizStatus").textContent = UI[lang].sent_msg;
+      e.target.reset();
+    };
+
+    document.getElementById("addPostForm").onsubmit = (e) => {
+      e.preventDefault();
+      const title = document.getElementById("pTitle").value.trim();
+      const pCat = document.getElementById("pCat").value;
+      const date = document.getElementById("pDate").value.trim() || "2026";
+      const body = document.getElementById("pBody").value.trim();
+      const excerpt = body.slice(0, 110) + (body.length > 110 ? "..." : "");
+
+      posts.unshift({
+        id: Date.now(),
+        cat: pCat,
+        date,
+        title: { az: title, tr: title, ru: title, en: title },
+        excerpt: { az: excerpt, tr: excerpt, ru: excerpt, en: excerpt },
+        body: { az: body, tr: body, ru: body, en: body }
+      });
+      savePosts();
+      renderPosts();
+      document.getElementById("addStatus").textContent = UI[lang].added_msg;
+      e.target.reset();
+    };
+
+    document.getElementById("resetPostsBtn").onclick = () => {
+      posts = DEFAULT_POSTS.slice();
+      savePosts();
+      renderPosts();
+    };
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    applyLang();
+  </script>
+</body>
+</html>
